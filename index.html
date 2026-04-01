@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qazaq Guide - Туры по Казахстану</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Unbounded', sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #ffffff;
+            padding: 20px 0;
+            border-bottom: 2px solid #000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        nav a {
+            color: #000;
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            padding: 80px 0;
+        }
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #000;
+        }
+        .age-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .age-group {
+            background: #f8f8f8;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            transition: transform 0.3s ease;
+        }
+        .age-group:hover {
+            transform: translateY(-5px);
+        }
+        .age-group h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        .age-group.youth { border-left: 6px solid #000; }
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .season-card {
+            background: #ffffff;
+            padding: 30px;
+            border: 2px solid #000;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .season-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .form-section {
+            background: #f0f0f0;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #000;
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background: #000;
+            color: #fff;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #333;
+        }
+        .tour-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .tour-item {
+            background: #fafafa;
+            padding: 25px;
+            border-left: 5px solid #000;
+            border-radius: 0 8px 8px 0;
+        }
+        .tour-item h5 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            nav a {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .age-groups {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Qazaq Guide</h1>
+                <nav>
+                    <a href="#age-groups">Возрастные группы</a>
+                    <a href="#seasons">По сезонам</a>
+                    <a href="#form">Индивидуальный тур</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Откройте настоящий Казахстан</h2>
+            <p>Индивидуальные туры для всех возрастов и сезонов. От ярких городских приключений до спокойного отдыха на природе.</p>
+        </div>
+    </section>
+
+    <section id="age-groups" class="section">
+        <div class="container">
+            <h2>Туры по возрастным группам</h2>
+            <div class="age-groups">
+                <!-- НОВАЯ ГРУППА 10-18 лет -->
+                <div class="age-group youth">
+                    <h3>10-18 лет</h3>
+                    <p><strong>Колоритные места в городе:</strong> Парки аттракционов Алматы, фонтаны, музеи с интерактивом, уличные фестивали, батутные центры.</p>
+                    <div class="tour-list">
+                        <div class="tour-item">
+                            <h5>Алматы Fun Park</h5>
+                            <p>Колесо обозрения, зоопарк, фонтаны</p>
+                        </div>
+                        <div class="tour-item">
+                            <h5>Музей WOW</h5>
+                            <p>Интерактивные экспозиции + батуты</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="age-group">
+                    <h3>18-25 лет</h3>
+                    <p><strong>Экстрим и приключения:</strong> Скалолазание в Чимбулаке, рафтинг по реке Иртыш, ночевки в юртах Алтая, джип-сафари по степям.</p>
+                    <div class="tour-list">
+                        <div class="tour-item">
+                            <h5>Зимний фрирайд</h5>
+                            <p>Шаманский горнолыжный курорт + сноуборд</p>
+                        </div>
+                        <div class="tour-item">
+                            <h5>Летний рафтинг</h5>
+                            <p>5 дней по рекам Восточного Казахстана</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="age-group">
+                    <h3>25-40 лет</h3>
+                    <p><strong>Семейный отдых:</strong> Алматы с детьми, озеро Каинды, парки и зоопарки, аквапарки, легко доступные места.</p>
+                    <div class="tour-list">
+                        <div class="tour-item">
+                            <h5>Алматы Weekend</h5>
+                            <p>Коше-кесте, зоопарк, аквапарк</p>
+                        </div>
+                        <div class="tour-item">
+                            <h5>Озеро Каинды</h5>
+                            <p>1 день из Алматы, пикник с семьей</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="age-group">
+                    <h3>40+ лет</h3>
+                    <p><strong>Спокойный отдых:</strong> Медитация у озера Балхаш, спа в санаториях, этно-деревни, прогулки по степям.</p>
+                    <div class="tour-list">
+                        <div class="tour-item">
+                            <h5>Балхаш релакс</h5>
+                            <p>7 дней у озера с йогой и спа</p>
+                        </div>
+                        <div class="tour-item">
+                            <h5>Этно-тур</h5>
+                            <p>Посещение юрт, казахская кухня</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seasons" class="section">
+        <div class="container">
+            <h2>Туры по сезонам</h2>
+            <div class="season-grid">
+                <div class="season-card">
+                    <h4>Зима ❄️</h4>
+                    <p>Шымбулак, Шанхан-тау. Горные лыжи, сноуборд, катки в городах.</p>
+                </div>
+                <div class="season-card">
+                    <h4>Весна 🌸</h4>
+                    <p>Чарынский каньон, цветущие долины Алтая, лесные прогулки Кольсай.</p>
+                </div>
+                <div class="season-card">
+                    <h4>Лето 🏔️</h4>
+                    <p>Большое Алматинское озеро, Кольсайские озера, горные треки, пикники.</p>
+                </div>
+                <div class="season-card">
+                    <h4>Осень 🍂</h4>
+                    <p>Алматы, Туркестан, культурные центры, этно-фестивали, ярмарки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="form" class="section form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 40px;">Индивидуальная программа</h2>
+                <form action="https://formspree.io/f/xkoprvoz" method="POST">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Возрастная группа</label>
+                        <select id="age" name="age">
+                            <option value="">Выберите группу</option>
+                            <option value="10-18">10-18 лет (городские)</option>
+                            <option value="18-25">18-25 лет (активный)</option>
+                            <option value="25-40">25-40 лет (семейный)</option>
+                            <option value="40+">40+ лет (спокойный)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dates">Желаемые даты</label>
+                        <input type="date" id="dates" name="dates">
+                    </div>
+                    <div class="form-group">
+                        <label for="season">Предпочтительный сезон</label>
+                        <select id="season" name="season">
+                            <option value="">Любой сезон</option>
+                            <option value="winter">Зима</option>
+                            <option value="spring">Весна</option>
+                            <option value="summer">Лето</option>
+                            <option value="autumn">Осень</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Особые пожелания</label>
+                        <textarea id="message" name="message" placeholder="Расскажите о ваших предпочтениях..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Запланировать тур</button>
+                </form>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666;">
+                    Напишите свой Телеграм или номер телефона чтобы с вами было легче связаться. Ваше сообщение будет отправлено на amirakylbek9@gmail.com
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Qazaq Guide. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Анимация появления
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.age-group, .season-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
